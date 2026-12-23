@@ -1,0 +1,21 @@
+# 07 — Technical Glossary
+
+- **Astronomical Season Convention (UCI Quirk):** In the UCI Bike Sharing dataset, integer `season` codes `1, 2, 3, 4` transition on equinox/solstice boundaries (`Dec 21–Mar 20 → 1`, `Mar 21–Jun 20 → 2`, `Jun 21–Sep 22 → 3`, `Sep 23–Dec 20 → 4`). Although UCI documentation labels code `1` as `"Spring"`, it corresponds chronologically to Northern Hemisphere winter (`avg temp = 12.3 °C`).
+- **Chronological Train-Test Split:** Splitting time-ordered data sequentially (`80%` earlier hours for training, `20%` later hours for testing) without random shuffling so future observations never leak into past predictions.
+- **`cnt` (Target Variable):** Total hourly bike rentals (`casual + registered`), the dependent variable predicted by our regression models.
+- **Cyclical Encoding (`sin` / `cos`):** Transforming periodic variables (`hr`, `mnth`, `weekday`) onto a 2D unit circle using sine and cosine pairs so boundary values (such as hour `23` and hour `0`) stay mathematically adjacent.
+- **Decision Tree Regressor:** A non-linear tree model that partitions feature space via recursive threshold splits; prone to overfitting when unconstrained (`Train R² = 1.0000`, `Test R² = 0.8276`).
+- **Heteroscedasticity:** Non-constant variance of residuals across predicted values (for example, larger absolute errors during peak 500+ bike hours than overnight 10-bike hours).
+- **IQR (Interquartile Range):** $Q_3 - Q_1$, measuring the middle 50% spread of a distribution; used in Notebook 02 to flag statistical outliers beyond $Q_1 - 1.5 \times \text{IQR}$ and $Q_3 + 1.5 \times \text{IQR}$.
+- **`joblib`:** Python serialization library used to save and reload fitted scikit-learn models (`*.pkl`) efficiently.
+- **MAE (Mean Absolute Error):** $\frac{1}{n}\sum |y_i - \hat{y}_i|$, measuring average absolute error in original units (bikes/hour). Lower is better.
+- **Multicollinearity:** High linear correlation between predictor variables (e.g., `temp` and `atemp` have $r = 0.9877$), which adds redundancy and destabilizes linear regression coefficients.
+- **Normalization (UCI Scaling):** Scaling physical weather attributes into `[0, 1]` using fixed constants (`temp / 41.0`, `atemp / 50.0`, `hum / 100.0`, `windspeed / 67.0`).
+- **One-Hot Encoding (`OneHotEncoder`):** Converting multi-class categorical codes (`season`, `weathersit`) into separate binary `0/1` columns so models do not treat category IDs as continuous magnitudes.
+- **Overfitting:** When a model memorizes noise or training-specific patterns, producing very high training scores (`Train R²`) but noticeably lower generalization on unseen test data (`Test R²`).
+- **Pipeline (`sklearn.pipeline.Pipeline`):** Chaining preprocessing (`StandardScaler`) and an estimator (`LinearRegression`) into one object so scaling parameters are learned only from training data and applied identically at test time.
+- **R² Score (Coefficient of Determination):** Fraction of variance in the target explained by model predictions ($1.0$ = perfect explanation, $0.0$ = constant-mean baseline).
+- **Random Forest Regressor:** Ensemble of `100` bootstrapped decision trees with random feature subsampling whose predictions are averaged to reduce variance (`Test R² = 0.8761`).
+- **RMSE (Root Mean Squared Error):** $\sqrt{\frac{1}{n}\sum (y_i - \hat{y}_i)^2}$, measuring error in bikes/hour while penalizing large misses more heavily than MAE.
+- **Target Leakage:** Using attributes derived directly from the target (`casual`, `registered`) or future information during training, which inflates offline scores but fails in real-world forecasting.
+- **Underfitting:** When a model is too simple to capture underlying data patterns (seen in Linear Regression with `Train R² = 0.5097` and `Test R² = 0.4435`).
